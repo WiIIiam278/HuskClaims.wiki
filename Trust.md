@@ -1,6 +1,7 @@
-HuskClaims lets you give users, groups of users, and tags a "Trust Level" in [[Claims]]. Trust Levels grant users access to Operation Type flags and Privileges, which grant users respective claim access rights and management privileges. Trust levels are fully configurable and can be customized or changed entirely by editing the `trust_levels.yml` config file.
+HuskClaims lets you give users, groups of users, and tags a "Trust Level" in \[\[Claims]]. Trust Levels grant users access to Operation Type flags and Privileges, which grant users respective claim access rights and management privileges. Trust levels are fully configurable and can be customized or changed entirely by editing the `trust_levels.yml` config file.
 
 ## Trust Levels
+
 Trust Levels are defined in the `trust_levels.yml` config file and the default set of trust levels, based on the classic GriefPrevention plugin setup, are detailed below. Each trust level has an associated command (build trust, for instance). Users, groups, or tags can only be in one trust level at a time and trust levels are explicitly defined; they do not inherit granted operation types or privileges from lower levels.
 
 <table>
@@ -150,6 +151,7 @@ The owner of a claim, or other users who are trusted at a level with the `MANAGE
 ![Trusting users, groups and tags in a claim](https://raw.githubusercontent.com/WiIIiam278/HuskClaims/master/images/trusting.gif)
 
 ### Configuring Trust Levels
+
 > **Warning:** Removing or changing the IDs of existing trust levels in your config file is a destructive action! Players will lose their trust levels and will need to be re-trusted by claim owners.
 
 Trust levels may be configured in the `trust_levels.yml` config file. Trust levels are ordered by their `weight` value; users with access to the `MANAGE_TRUSTEES` privilege cannot change the trust level of a user/group/tag if their rank is or would be a higher weight than their current trust level.
@@ -296,15 +298,19 @@ allowed_owner_operations:
   - place_vehicle
   - farm_block_break
 ```
+
 </details>
 
 ## Users, Groups & Tags
+
 Users, user groups, and tags can be trusted at a trust level.
 
 ### Users
+
 To trust a user in a claim, stand in the claim and type the trust level command followed by their username.
 
 ### User Groups
+
 User groups are a way of managing the trust of multiple groups of users at once, handy for large projects. User groups belong to the claim owner; note you cannot trust groups in admin claims for this reason. Below is an example of a claim owner managing a user group on their claim:
 
 | Command                                    | Result                                                                                                   |
@@ -318,25 +324,28 @@ User groups are a way of managing the trust of multiple groups of users at once,
 Note that deleting a user group won't remove it from the claim; it will remain trusted but greyed out. If the claim owner re-creates the group with new members, the group will be re-enabled.
 
 ### Trust Tags
-Trust tags are an abstract way of representing a set of users, and can be provided by other plugins through the [[API]] or through special built-in hooks. Below are the list of built-in tags.
+
+Trust tags are an abstract way of representing a set of users, and can be provided by other plugins through the \[\[API]] or through special built-in hooks. Below are the list of built-in tags.
 
 | Tag            | Description                                                                                                                           |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------------|
 | `#public`      | Grant public access to a claim.                                                                                                       |
 | `#role/(name)` | Grant access to a [LuckPerms](https://luckperms.net/) permission group in a claim. Requires LuckPerms installed and the hook enabled. |
 
-Please note that the use of trust tags can be restricted by [[Permissions]]; by default, users cannot trust LuckPerms roles.
+Please note that the use of trust tags can be restricted by \[\[Permissions]]; by default, users cannot trust LuckPerms roles.
 
 ### Trustable calculation order
+
 The effective trust level of a user is calculated in the order described below if a user belongs to multiple trustable parties, they will receive the most explicit trust level defined for them:
 
-1. User &mdash; If the user has an explicit permission in a claim, they are trusted at that level.
-2. User Group &mdash; If the user is the member of one of the claim owner's groups, they are trusted at that level.
-3. Trust Tag &mdash; If the user meets the criteria of a trust tag, they are trusted at that level.
+1.  User — If the user has an explicit permission in a claim, they are trusted at that level.
+2.  User Group — If the user is the member of one of the claim owner's groups, they are trusted at that level.
+3.  Trust Tag — If the user meets the criteria of a trust tag, they are trusted at that level.
 
 **Example:** The owner of a claim has trusted the tag `#public` at the "Manage" trust level, granting everyone management access. The owner has also explicitly trusted the user `Steve` at the "Build" trust level. Since "Steve" is trusted as a User (a higher priority trustable type than a Trust Tag), their effective trust level is "Build Trust," not "Manage Trust."
 
 ### Owner allowed permissions
+
 The owner has access to all permissions in their claim, regardless of their trust level.
 You can remove certain permissions from the owner by editing the `allowed_owner_operations` section in the `trust_levels.yml` file.
 This could be useful for removing the ability for the owner to pvp in their claim, for example.

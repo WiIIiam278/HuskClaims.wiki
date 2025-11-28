@@ -1,13 +1,16 @@
 This page contains the configuration structure for HuskClaims.
 
 ## Configuration structure
+
 📁 `plugins/HuskClaims/`
-- 📄 `config.yml`: General plugin configuration
-- 📄 `server.yml`: Server ID configuration
-- 📄 `trust_levels.yml`: Trust levels configuration (see [Trust levels](trust#trust-levels))
-- 📄 `messages-xx-xx.yml`: Plugin locales, formatted in MineDown (see [[Translations]])
+
+*   📄 `config.yml`: General plugin configuration
+*   📄 `server.yml`: Server ID configuration
+*   📄 `trust_levels.yml`: Trust levels configuration (see [Trust levels](trust#trust-levels))
+*   📄 `messages-xx-xx.yml`: Plugin locales, formatted in MineDown (see \[\[Translations]])
 
 ## Example files
+
 <details>
 <summary>config.yml</summary>
 
@@ -98,6 +101,7 @@ claims:
     - ADMIN_CLAIMS
   # Default operation type flags for the wilderness (outside claims)
   # To modify existing worlds, use /claimflags set <flag> <true/false> while standing outside a claim.
+  # Note: redstone_actuate is included by default to allow redstone to work outside claims
   wilderness_rules:
     - empty_bucket
     - block_place
@@ -127,6 +131,7 @@ claims:
     - block_interact
     - player_damage_monster
     - redstone_interact
+    - redstone_actuate
     - player_damage_player
   # List of worlds where users cannot claim
   unclaimable_worlds: []

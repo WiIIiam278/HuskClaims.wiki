@@ -1,6 +1,7 @@
 HuskClaims provides several API events your plugin can listen to when players do certain town-related things. These events deal in HuskClaims class types, so you may want to familiarize yourself with the [API basics](API) first. Note that on cross-server setups, events only fire on the *server the event occurred on* and will not fire as a result of API calls/updates.
 
 ## Bukkit Platform Events
+
 > **Tip:** Remember to register your listener when listening for these event calls.
 
 | Bukkit Event class                | Since | Cancellable | Description                                                          |
@@ -27,6 +28,7 @@ HuskClaims provides several API events your plugin can listen to when players do
 | `BukkitClaimMakePublicEvent`      | 1.4.1 |      ✅      | When a player makes a claim public                                   |
 
 ## Fabric Platform Callbacks
+
 On Fabric, access the `EVENT` callback object in each class to register a handler function.
 
 <details>
@@ -38,6 +40,7 @@ FabricCreateClaimEvent.EVENT.register((event) -> {
     return ActionResult.SUCCESS; // Return an appropriate ActionResult
 });.
 ```
+
 </details>
 
 | Fabric Event class                | Since | Cancellable | Description                                                          |

@@ -13,7 +13,7 @@ view a list of commands in-game.
     </tbody>
 </table>
 
-This is a table of HuskClaims commands, how to use them, their required permission nodes, and whether the permission is granted by default. Check the [[Permissions]] page for more details on plugin permissions.
+This is a table of HuskClaims commands, how to use them, their required permission nodes, and whether the permission is granted by default. Check the \[\[Permissions]] page for more details on plugin permissions.
 
 <table>
     <thead>
@@ -377,10 +377,41 @@ This is a table of HuskClaims commands, how to use them, their required permissi
         <tr><th colspan="5">Other administrator commands</th></tr>
         <tr><td colspan="5" align="center">Moderation and plugin management utilities.</td></tr>
         <tr>
+            <td rowspan="2"><code>/ignoreclaims</code></td>
             <td><code>/ignoreclaims</code></td>
-            <td><code>/ignoreclaims [on|off]</code></td>
             <td>Toggle ignoring claim rules/trust levels. Note you must constantly have the permission to keep ignoring claims.</td>
-            <td><code>huskclaims.command.ignoreclaims</code></td>
+            <td rowspan="2"><code>huskclaims.command.ignoreclaims</code></td>
+            <td align="center">❌</td>
+        </tr>
+        <tr>
+            <td><code>/ignoreclaims [on|off]</code></td>
+            <td>Toggle ignoring claim rules/trust levels with explicit state.</td>
+            <td align="center">❌</td>
+        </tr>
+        <tr><th colspan="5">Granular Ignore Claims Permissions</th></tr>
+        <tr><td colspan="5" align="center">These permissions control what users can bypass when they have the ignore claims feature toggled on.</td></tr>
+        <tr>
+            <td colspan="2"><code>huskclaims.command.ignoreclaims.bans</code></td>
+            <td>Allow bypassing claim bans when ignoring claims</td>
+            <td><code>huskclaims.command.ignoreclaims.bans</code></td>
+            <td align="center">❌</td>
+        </tr>
+        <tr>
+            <td colspan="2"><code>huskclaims.command.ignoreclaims.private</code></td>
+            <td>Allow bypassing private claims when ignoring claims</td>
+            <td><code>huskclaims.command.ignoreclaims.private</code></td>
+            <td align="center">❌</td>
+        </tr>
+        <tr>
+            <td colspan="2"><code>huskclaims.command.ignoreclaims.operations.*</code></td>
+            <td>Allow bypassing all operation types when ignoring claims</td>
+            <td><code>huskclaims.command.ignoreclaims.operations.*</code></td>
+            <td align="center">❌</td>
+        </tr>
+        <tr>
+            <td colspan="2"><code>huskclaims.command.ignoreclaims.operations.&lt;operation_type&gt;</code></td>
+            <td>Allow bypassing specific operation types when ignoring claims (e.g., <code>block_break</code>, <code>redstone_actuate</code>)</td>
+            <td><code>huskclaims.command.ignoreclaims.operations.&lt;operation_type&gt;</code></td>
             <td align="center">❌</td>
         </tr>
         <tr>
@@ -455,6 +486,7 @@ This is a table of HuskClaims commands, how to use them, their required permissi
 </table>
 
 ### Command Aliases
+
 The following commands have aliases that can also be used for convenience:
 
 | Command            | Aliases                                    |
@@ -467,7 +499,7 @@ The following commands have aliases that can also be used for convenience:
 | `/childclaim`      | `/subdivideclaims`                         |
 | `/restrictclaim`   | `/restrictchildclaim`, `/restrictsubclaim` |
 | `/claimblocks`     | `/adjustclaimblocks`                       |
-| `/permissiontrust` | `/managetrust` &dagger;                    |
+| `/permissiontrust` | `/managetrust` †                    |
 | `/transferpet`     | `/givepet`                                 |
 
-&dagger; You can customize or change the [Trust Levels](trust#trust-levels) entirely if you wish, including command aliases.
+† You can customize or change the [Trust Levels](trust#trust-levels) entirely if you wish, including command aliases.
