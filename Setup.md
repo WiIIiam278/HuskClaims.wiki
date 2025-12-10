@@ -3,7 +3,7 @@ This will walk you through installing HuskClaims on either your Spigot server, o
 ## Requirements
 
 *   A Spigot-based Minecraft server (1.17.1 or higher, Java 17+)
-*   (For proxy network support) A proxy server (Velocity, BungeeCord) and MySQL (v8.0+)/MariaDB database
+*   (For proxy network support) A proxy server (Velocity, BungeeCord) and MySQL (v8.0+)/MariaDB/MongoDB database
 *   (For optional redis support) A Redis database (v5.0+)
 
 ## Single-server Setup Instructions
@@ -25,7 +25,7 @@ These instructions are for simply installing HuskClaims on one Spigot/Paper serv
 
 ## Multi-server Setup Instructions
 
-These instructions are for installing HuskClaims on multiple Spigot servers and having them network together. A MySQL database (v8.0+) is required.
+These instructions are for installing HuskClaims on multiple Spigot servers and having them network together. A MySQL (v8.0+), MariaDB, or MongoDB database is required.
 
 ### 1. Install the jar
 
@@ -40,8 +40,10 @@ These instructions are for installing HuskClaims on multiple Spigot servers and 
 ### 3. Configure servers to use cross-server mode
 
 *   Navigate to the HuskClaims general config file on each server (`~/plugins/HuskClaims/config.yml`)
-*   Under `database`, set `type` to `MYSQL`
-*   Under `mysql`/`credentials`, enter the credentials of your MySQL database server.
+*   Under `database`, set `type` to `MYSQL`, `MARIADB`, or `MONGODB`
+*   Under `credentials`, enter the credentials of your database server.
+    *   For MySQL/MariaDB: Use the default port 3306
+    *   For MongoDB: Use the default port 27017, and set `parameters` to connection string options if needed (e.g. `?authSource=admin&retryWrites=true`)
 *   Scroll down and look for the `cross_server` section. Set `enabled` to `true`.
 *   You can additionally configure a Redis server to use for network messaging, if you prefer (set the `broker_type` to `REDIS` if you do this).
 *   Save your config files. Make sure you've updated the files on every server.
@@ -53,7 +55,7 @@ These instructions are for installing HuskClaims on multiple Spigot servers and 
 
 ### 5. Restart your servers one last time
 
-*   Provided your MySQL database credentials were correct, your network should now be setup to use HuskClaims!
+*   Provided your database credentials were correct, your network should now be setup to use HuskClaims!
 *   You can delete the `HuskClaimsData.db` SQLite flat file that was generated, if you would like.
 
 ## Next steps
